@@ -1,149 +1,136 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+import Button from "@/components/Button";
 
 const navLinks = [
-    { title: "HOME", href: "#" },
-    { title: "WORK", href: "#work" },
-    { title: "ABOUT", href: "#about" },
-    { title: "CONTACT", href: "#contact" },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Work", href: "/work" },
+    { name: "Contact", href: "/contact" },
 ];
 
+const menuVariants: Variants = {
+    closed: {
+        x: "100%",
+        transition: { type: "spring", stiffness: 300, damping: 30 }
+    },
+    open: {
+        x: 0,
+        transition: { type: "spring", stiffness: 300, damping: 30 }
+    }
+};
+
+const linkVariants: Variants = {
+    closed: { x: 50, opacity: 0 },
+    open: (i: number) => ({
+        x: 0,
+        opacity: 1,
+        transition: { delay: i * 0.1 + 0.2 }
+    })
+};
+
 export default function Navbar() {
-    const [isActive, setIsActive] = useState(false);
-    const [hoveredLink, setHoveredLink] = useState<number | null>(null);
-
-    // Mouse Parallax Logic
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
-
-    // Smooth out the mouse values
-    const smoothX = useSpring(mouseX, { stiffness: 100, damping: 30 });
-    const smoothY = useSpring(mouseY, { stiffness: 100, damping: 30 });
-
-    // Map mouse to movement (Opposite direction for depth feel)
-    const x = useTransform(smoothX, [-1, 1], [20, -20]);
-    const y = useTransform(smoothY, [-1, 1], [20, -20]);
-
-    const handleMouseMove = (e: React.MouseEvent) => {
-        // Normalize mouse position from -1 to 1
-        const { innerWidth, innerHeight } = window;
-        const xPct = (e.clientX / innerWidth) - 0.5;
-        const yPct = (e.clientY / innerHeight) - 0.5;
-
-        mouseX.set(xPct * 2); // -1 to 1
-        mouseY.set(yPct * 2);
-    };
+    const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname();
 
     return (
         <>
-            {/* TOGGLE BUTTON */}
-            <div
-                onClick={() => setIsActive(!isActive)}
-                className="fixed top-8 right-8 z-[60] w-16 h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-white/20 transition-all active:scale-95 group mix-blend-difference"
-            >
-                <motion.div
-                    animate={{ rotate: isActive ? 45 : 0, y: isActive ? 6 : 0 }}
-                    className="w-6 h-0.5 bg-white group-hover:bg-[#39ff14] transition-colors"
-                ></motion.div>
-                <motion.div
-                    animate={{ opacity: isActive ? 0 : 1 }}
-                    className="w-6 h-0.5 bg-white group-hover:bg-[#39ff14] transition-colors"
-                ></motion.div>
-                <motion.div
-                    animate={{ rotate: isActive ? -45 : 0, y: isActive ? -6 : 0 }}
-                    className="w-6 h-0.5 bg-white group-hover:bg-[#39ff14] transition-colors"
-                ></motion.div>
-            </div>
+            {/* TOP BAR */}
+            <nav className="fixed top-0 left-0 right-0 z-50 px-6 py-6 md:px-12 flex justify-between items-center bg-black/50 backdrop-blur-md border-b border-white/5">
+                <Link href="/" className="text-3xl font-bold font-sans tracking-tighter text-white z-60">
+                    Kazi<span className="text-[#00FE8C]">.</span>
+                </Link>
 
-            {/* FULLSCREEN MENU */}
-            <AnimatePresence mode="wait">
-                {isActive && (
-                    <motion.div
-                        initial={{ y: "-100%" }}
-                        animate={{ y: "0%" }}
-                        exit={{ y: "-100%" }}
-                        transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-                        className="fixed inset-0 bg-[#050505] z-[50] flex flex-col md:flex-row overflow-hidden"
-                        onMouseMove={handleMouseMove}
-                    >
-                        {/* BACKGROUND PATTERN - Moving Grid */}
-                        <div className="absolute inset-0 opacity-10 pointer-events-none z-0">
-                            <div className="w-full h-full" style={{ backgroundImage: "radial-gradient(#39ff14 1px, transparent 1px)", backgroundSize: "40px 40px" }}></div>
-                        </div>
+                <button
+                    onClick={() => setIsOpen(true)}
+                    className="group flex gap-3 items-center text-white z-50 cursor-pointer"
+                >
+                    <span className="uppercase text-sm tracking-widest hidden md:block group-hover:text-[#00FE8C] transition-colors">Menu</span>
+                    <div className="flex flex-col gap-1.5 items-end">
+                        <span className="w-8 h-[2px] bg-white group-hover:bg-[#00FE8C] transition-colors"></span>
+                        <span className="w-5 h-[2px] bg-white group-hover:w-8 group-hover:bg-[#00FE8C] transition-all"></span>
+                    </div>
+                </button>
+            </nav>
 
-                        {/* LEFT SIDE - IMAGE SYSTEM */}
-                        <div className="hidden md:flex w-1/2 h-full items-center justify-center relative p-20 z-10">
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={hoveredLink !== null ? hoveredLink : "default"}
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 1.05 }}
-                                    transition={{ duration: 0.4 }}
-                                    className="grid grid-cols-2 gap-4 w-full max-w-2xl"
-                                    style={{ x, y }} /* APPLY MOUSE PARALLAX HERE */
+            {/* SIDE DRAWER */}
+            <AnimatePresence>
+                {isOpen && (
+                    <>
+                        {/* BACKDROP */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsOpen(false)}
+                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+                        />
+
+                        {/* DRAWER PANEL */}
+                        <motion.div
+                            variants={menuVariants}
+                            initial="closed"
+                            animate="open"
+                            exit="closed"
+                            className="fixed top-0 right-0 bottom-0 w-full md:w-[600px] bg-[#111] z-50 p-8 md:p-20 flex flex-col justify-between border-l border-white/5 shadow-2xl"
+                        >
+                            {/* CLOSE BUTTON */}
+                            <div className="flex justify-end mb-10">
+                                <button
+                                    onClick={() => setIsOpen(false)}
+                                    className="group w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-[#00FE8C] transition-colors"
                                 >
-                                    {[...Array(4)].map((_, i) => (
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-white group-hover:text-[#00FE8C] transition-colors">
+                                        <path d="M1 1L13 13M1 13L13 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            {/* NAVIGATION LINKS */}
+                            <div className="flex flex-col gap-6">
+                                {navLinks.map((link, i) => (
+                                    <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)}>
                                         <motion.div
-                                            key={i}
-                                            className="relative aspect-[3/4] overflow-hidden rounded-lg bg-white/5"
+                                            custom={i}
+                                            variants={linkVariants}
+                                            className="group flex items-center gap-6 text-white overflow-hidden py-2"
                                         >
-                                            <img
-                                                src="/hero_portrait.jpg"
-                                                alt="Nav Visual"
-                                                className={`w-full h-full object-cover grayscale transition-all duration-500 ${hoveredLink !== null ? 'grayscale-0 mix-blend-normal' : 'grayscale opacity-50'}`}
-                                            />
-
-                                            <div className="absolute inset-0 bg-[#39ff14] mix-blend-overlay opacity-0 transition-opacity duration-300"
-                                                style={{ opacity: hoveredLink === i ? 0.3 : 0 }}>
-                                            </div>
+                                            <span className={`text-sm text-gray-500 font-mono mt-2 group-hover:text-[#00FE8C] transition-colors duration-300 ${pathname === link.href ? 'text-[#00FE8C]' : ''}`}>
+                                                0{i + 1}
+                                            </span>
+                                            <span className={`text-5xl md:text-7xl font-bold transition-all duration-300 group-hover:translate-x-4 group-hover:text-[#00FE8C] ${pathname === link.href ? 'text-[#00FE8C]' : 'text-transparent text-stroke'}`}>
+                                                {link.name}
+                                            </span>
                                         </motion.div>
-                                    ))}
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-
-                        {/* RIGHT SIDE - NAV LINKS (Centered, Smaller, Lower Contrast) */}
-                        <div className="w-full md:w-1/2 h-full flex flex-col justify-center items-center relative z-20">
-                            <div className="flex flex-col gap-4 text-center">
-                                {navLinks.map((link, index) => (
-                                    <motion.div
-                                        key={index}
-                                        initial={{ opacity: 0, x: 100 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        exit={{ opacity: 0, x: 100 }}
-                                        transition={{ duration: 0.5, delay: 0.1 * index, ease: [0.76, 0, 0.24, 1] }}
-                                        onMouseEnter={() => setHoveredLink(index)}
-                                        onMouseLeave={() => setHoveredLink(null)}
-                                        onClick={() => setIsActive(false)}
-                                        className="overflow-hidden group cursor-pointer"
-                                    >
-                                        <a href={link.href} className="relative block text-[8vw] md:text-[5vw] font-bold leading-[1.1] text-white/40 transition-all duration-500 hover:text-white"
-                                            style={{ fontFamily: '"Anton", sans-serif' }}
-                                        >
-                                            {/* SPLIT TEXT REVEAL EFFECT - Low Contrast to High Contrast */}
-                                            <span className="inline-block transition-transform duration-500 group-hover:-translate-y-full">
-                                                {link.title}
-                                            </span>
-                                            <span className="absolute left-0 top-0 inline-block translate-y-full transition-transform duration-500 group-hover:translate-y-0 text-[#39ff14]">
-                                                {link.title}
-                                            </span>
-                                        </a>
-                                    </motion.div>
+                                    </Link>
                                 ))}
                             </div>
-                        </div>
 
-                        {/* FOOTER INFO - Centered relative to right panel roughly */}
-                        <div className="absolute bottom-10 right-0 md:right-20 flex gap-8 px-10 md:px-0 text-gray-500 font-mono text-sm uppercase">
-                            <span>Facebook</span>
-                            <span>Instagram</span>
-                            <span>LinkedIn</span>
-                        </div>
-
-                    </motion.div>
+                            {/* FOOTER INFO */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.5 }}
+                                className="flex flex-col gap-6 pt-10 border-t border-white/5"
+                            >
+                                <div className="flex flex-col gap-2">
+                                    <h4 className="text-sm text-gray-500 uppercase tracking-widest">Get in touch</h4>
+                                    <a href="mailto:kazitamim02@gmail.com" className="text-xl text-white hover:text-[#00FE8C] transition-colors">kazitamim02@gmail.com</a>
+                                    <a href="tel:+8801708967000" className="text-lg text-gray-400 hover:text-white transition-colors">+880 1708 967 000</a>
+                                </div>
+                                <div className="flex gap-4">
+                                    <a href="https://www.linkedin.com/in/kazi-tamim-ishtiaque-b16029285/" target="_blank" className="text-sm text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-[#00FE8C] pb-0.5">LinkedIn</a>
+                                    <a href="https://www.instagram.com/kazi_tamim.01/" target="_blank" className="text-sm text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-[#00FE8C] pb-0.5">Instagram</a>
+                                    <a href="https://wa.me/8801708967000" target="_blank" className="text-sm text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-[#00FE8C] pb-0.5">WhatsApp</a>
+                                </div>
+                            </motion.div>
+                        </motion.div>
+                    </>
                 )}
             </AnimatePresence>
         </>
