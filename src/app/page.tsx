@@ -18,11 +18,11 @@ export default function Home() {
 
       {/* Background is now handled globally in layout.tsx */}
 
-      <div className="relative z-10 flex flex-col gap-20 md:gap-32 pb-20 overflow-x-hidden pt-10">
+      <div className="relative z-10 flex flex-col gap-16 md:gap-32 pb-20 overflow-x-hidden pt-10">
 
         {/* HERO SECTION */}
-        <section className="px-6 md:px-12 flex flex-col md:flex-row items-center justify-between min-h-[70vh] relative">
-          <div className="flex flex-col gap-6 max-w-2xl z-20">
+        <section className="px-6 md:px-12 flex flex-col md:flex-row items-center justify-between min-h-[60vh] md:min-h-[70vh] relative">
+          <div className="flex flex-col gap-6 max-w-2xl z-20 mt-10 md:mt-0">
             <motion.h1
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
@@ -36,7 +36,7 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-xl text-gray-300 max-w-lg"
+              className="text-lg md:text-xl text-gray-300 max-w-lg"
             >
               A passionate UI/UX Designer & Web Developer based in Bangladesh. I create digital products that are functional and beautiful.
             </motion.p>
@@ -52,12 +52,12 @@ export default function Home() {
           </div>
 
           {/* HERO IMAGE + PARALLAX ICONS (Subtle Strokes) */}
-          <div className="relative w-full md:w-[450px] mt-12 md:mt-0 perspective-1000">
+          <div className="relative w-full md:w-[450px] mt-16 md:mt-0 perspective-1000">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1 }}
-              className="relative w-full h-[600px] z-20"
+              className="relative w-full h-[400px] md:h-[600px] z-20"
             >
               <div className="absolute inset-0 bg-[#00FE8C] rounded-full blur-[80px] opacity-20 transform -translate-y-10"></div>
               <img src="/hero_portrait.jpg" alt="Portrait" className="relative w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 rounded-2xl border border-white/10 shadow-2xl" />
@@ -65,7 +65,7 @@ export default function Home() {
               {/* OVERLAPPING CARD (Bottom) */}
               <motion.div
                 style={{ y: useTransform(scrollYProgress, [0, 1], [0, -50]) }}
-                className="absolute -bottom-10 -left-10 bg-[#1A1A1A]/90 backdrop-blur-md p-6 rounded-xl border border-white/10 shadow-xl z-30 hidden md:block"
+                className="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10 bg-[#1A1A1A]/90 backdrop-blur-md p-4 md:p-6 rounded-xl border border-white/10 shadow-xl z-30 hidden md:block"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 border border-[#00FE8C] rounded-full flex items-center justify-center text-[#00FE8C] font-bold text-sm">10+</div>
@@ -124,14 +124,14 @@ export default function Home() {
         </section>
 
         {/* SKILLS MARQUEE - Balanced Solid */}
-        <section className="w-full bg-[#00FE8C] py-6 rotate-[-1deg] overflow-hidden shadow-[0_0_25px_rgba(0,254,140,0.2)]">
+        <section className="w-full bg-[#00FE8C] py-4 md:py-6 rotate-[-1deg] overflow-hidden shadow-[0_0_25px_rgba(0,254,140,0.2)]">
           <motion.div
             animate={{ x: [0, -1000] }}
             transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
-            className="flex gap-12 whitespace-nowrap"
+            className="flex gap-8 md:gap-12 whitespace-nowrap"
           >
             {[...skills, ...skills, ...skills, ...skills, ...skills].map((skill, i) => (
-              <span key={i} className="text-3xl md:text-4xl font-bold text-black uppercase tracking-wider">
+              <span key={i} className="text-2xl md:text-4xl font-bold text-black uppercase tracking-wider">
                 {skill}
               </span>
             ))}
@@ -139,16 +139,16 @@ export default function Home() {
         </section>
 
         {/* SELECTED WORKS */}
-        <section className="px-6 md:px-12 flex flex-col gap-12">
-          <div className="flex justify-between items-end">
+        <section className="px-6 md:px-12 flex flex-col gap-10 md:gap-12">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
             <div className="flex flex-col gap-2">
               <h3 className="text-[#00FE8C] text-sm uppercase tracking-wider">Portfolio</h3>
-              <h2 className="text-4xl font-bold">Selected Works</h2>
+              <h2 className="text-3xl md:text-4xl font-bold">Selected Works</h2>
             </div>
             <Button href="/work" variant="secondary" className="hidden md:block">All Projects</Button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
             {/* PROJECT 1 */}
             <div className="group cursor-pointer">
               <div className="overflow-hidden rounded-xl mb-4 border border-white/5 relative">
@@ -181,18 +181,18 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-[#1A1A1A]/50 backdrop-blur-md border border-white/5 p-8 md:p-12 rounded-3xl flex flex-col md:flex-row justify-between items-end gap-6"
+            className="bg-[#1A1A1A]/50 backdrop-blur-md border border-white/5 p-6 md:p-12 rounded-3xl flex flex-col md:flex-row justify-between items-end gap-6"
           >
             <div className="flex flex-col gap-2">
               <h3 className="text-[#00FE8C] text-sm uppercase tracking-wider">Expertise</h3>
               <h2 className="text-3xl md:text-5xl font-bold">My Services</h2>
             </div>
-            <p className="text-gray-400 max-w-md text-right md:text-left">
+            <p className="text-gray-400 max-w-md text-left md:text-left">
               I help brands stand out in the digital era. Together we will set the new status quo. No nonsense, always on the cutting edge.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             <div className="transition-all hover:-translate-y-2 group p-6 rounded-2xl hover:bg-white/5">
               <div className="w-12 h-12 bg-[#00FE8C] rounded-full mb-6 flex items-center justify-center text-black font-bold text-xl group-hover:scale-110 transition-transform">01</div>
               <h3 className="text-2xl font-bold mb-4">UI/UX Design</h3>

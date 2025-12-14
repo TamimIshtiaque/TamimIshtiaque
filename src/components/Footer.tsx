@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer() {
     return (
@@ -24,20 +25,18 @@ export default function Footer() {
                 </div>
 
                 {/* LINKS */}
-                <div className="flex gap-12 md:gap-24">
+                <div className="flex flex-col md:flex-row gap-10 md:gap-24">
                     <div className="flex flex-col gap-4">
                         <h3 className="text-[#00FE8C] text-sm uppercase tracking-wider font-semibold">Sitemap</h3>
-                        <a href="/" className="text-gray-400 hover:text-white text-sm">Home</a>
-                        <a href="/about" className="text-gray-400 hover:text-white text-sm">About</a>
-                        <a href="/services" className="text-gray-400 hover:text-white text-sm">Services</a>
-                        <a href="/work" className="text-gray-400 hover:text-white text-sm">Works</a>
+                        <a href="/" className="text-gray-400 hover:text-white text-sm hover:underline decoration-[#00FE8C] underline-offset-4 transition-all">Home</a>
+                        <a href="/about" className="text-gray-400 hover:text-white text-sm hover:underline decoration-[#00FE8C] underline-offset-4 transition-all">About</a>
+                        <a href="/services" className="text-gray-400 hover:text-white text-sm hover:underline decoration-[#00FE8C] underline-offset-4 transition-all">Services</a>
+                        <a href="/work" className="text-gray-400 hover:text-white text-sm hover:underline decoration-[#00FE8C] underline-offset-4 transition-all">Works</a>
                     </div>
 
                     <div className="flex flex-col gap-4">
-                        <h3 className="text-[#00FE8C] text-sm uppercase tracking-wider font-semibold">Socials</h3>
-                        <a href="https://www.linkedin.com/in/kazi-tamim-ishtiaque-b16029285/" target="_blank" className="text-gray-400 hover:text-white text-sm">LinkedIn</a>
-                        <a href="https://www.instagram.com/kazi_tamim.01/" target="_blank" className="text-gray-400 hover:text-white text-sm">Instagram</a>
-                        <a href="https://wa.me/8801708967000" target="_blank" className="text-gray-400 hover:text-white text-sm">WhatsApp</a>
+                        <h3 className="text-[#00FE8C] text-sm uppercase tracking-wider font-semibold mb-2">Socials</h3>
+                        <SocialLinks iconSize="24px" className="gap-4" />
                     </div>
                 </div>
             </div>

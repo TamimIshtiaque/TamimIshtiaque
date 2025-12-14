@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Button from "@/components/Button";
+import SocialLinks from "@/components/SocialLinks";
 
 const navLinks = [
     { name: "Home", href: "/" },
@@ -92,18 +93,18 @@ export default function Navbar() {
                             </div>
 
                             {/* NAVIGATION LINKS */}
-                            <div className="flex flex-col gap-6">
+                            <div className="flex flex-col gap-2 md:gap-4">
                                 {navLinks.map((link, i) => (
                                     <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)}>
                                         <motion.div
                                             custom={i}
                                             variants={linkVariants}
-                                            className="group flex items-center gap-6 text-white overflow-hidden py-2"
+                                            className="group flex items-center gap-4 md:gap-6 text-white overflow-hidden py-1"
                                         >
-                                            <span className={`text-sm text-gray-500 font-mono mt-2 group-hover:text-[#00FE8C] transition-colors duration-300 ${pathname === link.href ? 'text-[#00FE8C]' : ''}`}>
+                                            <span className={`text-xs md:text-sm text-gray-500 font-mono mt-2 group-hover:text-[#00FE8C] transition-colors duration-300 ${pathname === link.href ? 'text-[#00FE8C]' : ''}`}>
                                                 0{i + 1}
                                             </span>
-                                            <span className={`text-5xl md:text-7xl font-bold transition-all duration-300 group-hover:translate-x-4 group-hover:text-[#00FE8C] ${pathname === link.href ? 'text-[#00FE8C]' : 'text-transparent text-stroke'}`}>
+                                            <span className={`text-4xl md:text-6xl font-bold transition-all duration-300 group-hover:translate-x-4 group-hover:text-[#00FE8C] ${pathname === link.href ? 'text-[#00FE8C]' : 'text-transparent text-stroke'}`}>
                                                 {link.name}
                                             </span>
                                         </motion.div>
@@ -120,13 +121,11 @@ export default function Navbar() {
                             >
                                 <div className="flex flex-col gap-2">
                                     <h4 className="text-sm text-gray-500 uppercase tracking-widest">Get in touch</h4>
-                                    <a href="mailto:kazitamim02@gmail.com" className="text-xl text-white hover:text-[#00FE8C] transition-colors">kazitamim02@gmail.com</a>
-                                    <a href="tel:+8801708967000" className="text-lg text-gray-400 hover:text-white transition-colors">+880 1708 967 000</a>
+                                    <a href="mailto:kazitamim02@gmail.com" className="text-xl text-white hover:text-[#00FE8C] transition-colors hover:underline decoration-[#00FE8C] underline-offset-4">kazitamim02@gmail.com</a>
+                                    <a href="tel:+8801708967000" className="text-lg text-gray-400 hover:text-white transition-colors hover:underline decoration-[#00FE8C] underline-offset-4">+880 1708 967 000</a>
                                 </div>
                                 <div className="flex gap-4">
-                                    <a href="https://www.linkedin.com/in/kazi-tamim-ishtiaque-b16029285/" target="_blank" className="text-sm text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-[#00FE8C] pb-0.5">LinkedIn</a>
-                                    <a href="https://www.instagram.com/kazi_tamim.01/" target="_blank" className="text-sm text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-[#00FE8C] pb-0.5">Instagram</a>
-                                    <a href="https://wa.me/8801708967000" target="_blank" className="text-sm text-gray-400 hover:text-white transition-colors border-b border-transparent hover:border-[#00FE8C] pb-0.5">WhatsApp</a>
+                                    <SocialLinks iconSize="24px" className="gap-6" />
                                 </div>
                             </motion.div>
                         </motion.div>
