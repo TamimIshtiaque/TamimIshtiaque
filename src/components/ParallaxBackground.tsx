@@ -1,70 +1,103 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useRef, useEffect, useState } from "react";
 
 export default function ParallaxBackground() {
     const containerRef = useRef(null);
+    const [isMobile, setIsMobile] = useState(false);
+
+    // Optimize for mobile by reducing element count/animation complexity
+    useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 768);
+        checkMobile();
+        window.addEventListener("resize", checkMobile);
+        return () => window.removeEventListener("resize", checkMobile);
+    }, []);
+
     const { scrollYProgress } = useScroll({
         offset: ["start start", "end end"]
     });
 
-    // Multiple Parallax Layers with different speeds
-    const layer1Y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]); // Slowest
-    const layer2Y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]); // Medium
-    const layer3Y = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]); // Fastest
+    const springConfig = { stiffness: 100, damping: 30, restDelta: 0.001 };
+    const scrollY = useSpring(scrollYProgress, springConfig);
+
+    // Vertical Parallax Layers
+    const y1 = useTransform(scrollY, [0, 1], ["0%", "50%"]);
+    const y2 = useTransform(scrollY, [0, 1], ["0%", "-30%"]);
+    const y3 = useTransform(scrollY, [0, 1], ["0%", "20%"]);
+    const rotate = useTransform(scrollY, [0, 1], [0, 360]);
 
     return (
         <div ref={containerRef} className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#0D0D0D]">
 
-            {/* Layer 1: Deep Dark Blobs (Very Slow) */}
-            <motion.div style={{ y: layer1Y }} className="absolute inset-0 opacity-50">
-                <div className="absolute top-[10%] left-[5%] w-[600px] h-[600px] bg-[#151515] rounded-full blur-[100px]"></div>
-                <div className="absolute bottom-[20%] right-[10%] w-[800px] h-[800px] bg-[#121212] rounded-full blur-[120px]"></div>
+            {/* --- LAYER 0: ATMOSPHERIC GLOW (Static mostly) --- */}
+            <div className="absolute inset-0 opacity-40">
+                <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-[#00FE8C] rounded-full blur-[150px] opacity-10 animate-pulse-slow"></div>
+                <div className="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-[#1a1a1a] rounded-full blur-[120px] opacity-80"></div>
+                <div className="absolute top-[40%] left-[30%] w-[30vw] h-[30vw] bg-purple-900/20 rounded-full blur-[100px]"></div>
+            </div>
+
+            {/* --- LAYER 1: 3D GEOMETRIC SHAPES (Mid-Ground) --- */}
+            <motion.div style={{ y: y1 }} className="absolute inset-0">
+                {/* 3D Cube-ish Shape */}
+                <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+                    className="absolute top-[15%] right-[10%] w-32 h-32 md:w-64 md:h-64 opacity-20 border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm rounded-3xl transform rotate-12"
+                ></motion.div>
+
+                {/* Floating Pyramid-ish Triangle */}
+                <motion.div
+                    animate={{ rotate: -360, y: [0, 30, 0] }}
+                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                    className="absolute top-[60%] left-[5%] w-0 h-0 border-l-[50px] border-r-[50px] border-b-[100px] border-l-transparent border-r-transparent border-b-[#00FE8C]/10 opacity-30 backdrop-blur-md"
+                ></motion.div>
+
+                {/* Circle Ring */}
+                <motion.div
+                    animate={{ scale: [1, 1.1, 1] }}
+                    transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-[80%] right-[30%] w-48 h-48 border border-white/5 rounded-full opacity-20"
+                ></motion.div>
             </motion.div>
 
-            {/* Layer 2: Subtle Grid Pattern (Medium Speed) */}
-            <motion.div style={{ y: layer2Y }} className="absolute inset-0 opacity-20">
-                <div className="w-full h-[200%] bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:100px_100px]"></div>
+            {/* --- LAYER 2: THEMATIC ICONS & PARTICLES (Foreground) --- */}
+            <motion.div style={{ y: y2 }} className="absolute inset-0">
+                {/* Code Bracket */}
+                <motion.svg
+                    animate={{ y: [0, -20, 0], rotate: [0, 10, 0] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-[20%] left-[15%] w-16 h-16 text-white/5"
+                    fill="currentColor" viewBox="0 0 24 24"
+                >
+                    <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+                </motion.svg>
+
+                {/* Design Pen Tool */}
+                <motion.svg
+                    animate={{ y: [0, 20, 0], rotate: [0, -10, 0] }}
+                    transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-[50%] right-[15%] w-24 h-24 text-[#00FE8C]/5"
+                    fill="currentColor" viewBox="0 0 24 24"
+                >
+                    <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                </motion.svg>
+
+                {/* Grid Pattern Mesh */}
+                <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] pointer-events-none"></div>
             </motion.div>
 
-            {/* Layer 3: Floating Dark Shapes & Icons (Faster) */}
-            <motion.div style={{ y: layer3Y }} className="absolute inset-0 pointer-events-none">
-                {/* Floating Square */}
-                <div className="absolute top-[30%] right-[20%] w-32 h-32 border border-[#222] rounded-3xl transform rotate-12 opacity-30"></div>
-                {/* Floating Circle */}
-                <div className="absolute top-[60%] left-[10%] w-24 h-24 border border-[#1A1A1A] rounded-full opacity-40"></div>
-                {/* Large Angular Shape */}
-                <div className="absolute top-[-10%] left-[40%] w-[400px] h-[400px] border border-[#111] rounded-full opacity-20 transform rotate-45"></div>
-
-                {/* EXTRA ICONS (Distributed) */}
-
-                {/* Code Icon */}
-                <svg className="absolute top-[80%] right-[10%] opacity-10" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-
-                {/* Layers Icon */}
-                <svg className="absolute top-[50%] left-[15%] opacity-10" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#00FE8C" strokeWidth="1">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                    <polyline points="2 17 12 22 22 17"></polyline>
-                    <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
-
-                {/* Mobile Icon */}
-                <svg className="absolute top-[25%] left-[5%] opacity-10 rotate-[-15deg]" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1">
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                </svg>
-
-                {/* Bulb Icon */}
-                <svg className="absolute top-[10%] left-[60%] opacity-10" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1">
-                    <path d="M9 18h6"></path>
-                    <path d="M10 22h4"></path>
-                    <path d="M15.09 14c.18-.9.93-1.54 1.86-1.78A6 6 0 0 0 12 2a6 6 0 0 0-4.95 10.22c.93.24 1.68.88 1.86 1.78"></path>
-                </svg>
+            {/* --- LAYER 3: SCROLL INTERACTIVE (Fastest) --- */}
+            <motion.div style={{ y: y3 }} className="absolute inset-0">
+                {!isMobile && (
+                    <motion.div
+                        style={{ rotate }}
+                        className="absolute top-[40%] left-[10%] w-20 h-20 border-2 border-dashed border-[#00FE8C]/20 rounded-full"
+                    ></motion.div>
+                )}
             </motion.div>
+
         </div>
     );
 }
