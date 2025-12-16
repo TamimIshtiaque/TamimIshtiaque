@@ -60,7 +60,7 @@ export default function Home() {
               className="relative w-full h-[400px] md:h-[600px] z-20"
             >
               <div className="absolute inset-0 bg-[#00FE8C] rounded-full blur-[80px] opacity-20 transform -translate-y-10"></div>
-              <img src="/hero_portrait.jpg" alt="Portrait" className="relative w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 rounded-2xl border border-white/10 shadow-2xl" />
+              <img src="https://raw.githubusercontent.com/TamimIshtiaque/app-image/main/Gemini_Generated_Image_tv5gbdtv5gbdtv5gxfgb.jpg" alt="AI Generated Portrait" className="relative w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 rounded-2xl border border-white/10 shadow-2xl" />
 
               {/* OVERLAPPING CARD (Bottom) */}
               <motion.div
